@@ -1,6 +1,16 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import Home, {
+  DEMO_PRESET_MESSAGES,
+  FICTIONAL_CONTACTS,
+  INITIAL_DEMO_STATE,
+  demoReducer,
+  getDemoListExcerpt,
+  getDemoNotificationPreview,
+} from "./Home";
 
 const projectRoot = resolve(import.meta.dirname, "../../..");
 const homeSource = readFileSync(resolve(projectRoot, "client/src/pages/Home.tsx"), "utf8");
@@ -36,5 +46,78 @@ describe("contenu public de la migration Nostr", () => {
     expect(llmsSource).toContain("ne supprime pas ce qui a déjà été publié sur les relais");
     expect(llmsSource).toContain("révocation locale");
     expect(llmsSource).toContain("seul un hash séparé est conservé");
+  });
+});
+
+describe("démo interactive en trois étapes sur la première vue", () => {
+  it("rend la démo fictive accessible et le lien direct vers l’app dès la première vue", () => {
+    const rendered = renderToStaticMarkup(React.createElement(Home));
+    expect(rendered).toContain("DÉMO INTERACTIVE");
+    expect(rendered).toContain("Données fictives en mémoire uniquement");
+    expect(rendered).toContain("Aucun réseau");
+    expect(rendered).toContain("Aucun stockage local");
+    expect(rendered).toContain("Contact fictif");
+    expect(rendered).toContain("Échange simulé");
+    expect(rendered).toContain("Aperçus discrets");
+    expect(rendered).toContain("https://mateorey22.github.io/threnyx/");
+    expect(rendered).toContain("Ajouter Maya (fictif)");
+  });
+
+  it("enchaîne ajout de contact fictif, échange simulé, masquage des aperçus et réinitialisation en mémoire", () => {
+    expect(INITIAL_DEMO_STATE.contact).toBeNull();
+    expect(INITIAL_DEMO_STATE.messages).toHaveLength(0);
+    expect(INITIAL_DEMO_STATE.hidePreviews).toBe(false);
+
+    // Étape 1 : sélectionner Sami puis ajouter en mémoire
+    let state = demoReducer(INITIAL_DEMO_STATE, { type: "SELECT_PRESET", presetId: FICTIONAL_CONTACTS[1].id });
+    state = demoReducer(state, { type: "ADD_CONTACT" });
+    expect(state.contact?.name).toBe("Sami");
+    expect(state.step).toBe(2);
+    expect(INITIAL_DEMO_STATE.contact).toBeNull();
+
+    // Étape 2 : simuler un échange en mémoire (rejet d’un brouillon vide puis envoi réel)
+    const emptyAttempt = demoReducer({ ...state, draft: "   " }, { type: "SIMULATE_EXCHANGE" });
+    expect(emptyAttempt.messages).toHaveLength(0);
+
+    const secretText = "Rendez-vous 18h code 9421";
+    state = demoReducer(state, { type: "SIMULATE_EXCHANGE", text: secretText });
+    expect(state.messages).toHaveLength(2);
+    expect(state.messages[0].from).toBe("me");
+    expect(state.messages[0].text).toBe(secretText);
+    expect(state.messages[1].from).toBe("peer");
+    expect(state.messages[1].text).toBe(FICTIONAL_CONTACTS[1].reply);
+
+    // Avant masquage, l’aperçu de comparaison montre les données fictives
+    const exposed = getDemoNotificationPreview(state);
+    expect(exposed.masked).toBe(false);
+    expect(exposed.title).toContain("Sami");
+    expect(getDemoListExcerpt(state)).toBe(FICTIONAL_CONTACTS[1].reply);
+
+    // Étape 3 : masquer les aperçus -> zéro fuite du nom fictif ni du message
+    state = demoReducer(state, { type: "TOGGLE_HIDE_PREVIEWS", value: true });
+    expect(state.step).toBe(3);
+    expect(state.hidePreviews).toBe(true);
+    const masked = getDemoNotificationPreview(state);
+    expect(masked.masked).toBe(true);
+    expect(masked.title).toBe("Threnyx");
+    expect(masked.body).toBe("Nouvelle activité chiffrée. Ouvrez Threnyx pour consulter.");
+    expect(masked.title).not.toContain("Sami");
+    expect(masked.body).not.toContain("Sami");
+    expect(masked.body).not.toContain(secretText);
+    expect(masked.body).not.toContain(FICTIONAL_CONTACTS[1].reply);
+    expect(getDemoListExcerpt(state)).not.toContain(FICTIONAL_CONTACTS[1].reply);
+    expect(getDemoListExcerpt(state)).toContain("Aperçu masqué");
+
+    // Réinitialisation complète en mémoire
+    const reset = demoReducer(state, { type: "RESET" });
+    expect(reset.contact).toBeNull();
+    expect(reset.messages).toHaveLength(0);
+    expect(reset.hidePreviews).toBe(false);
+    expect(reset.step).toBe(1);
+    expect(DEMO_PRESET_MESSAGES.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("n’effectue aucun accès réseau ni stockage persistant dans Home.tsx", () => {
+    expect(homeSource).not.toMatch(/\blocalStorage\b|\bsessionStorage\b|\bindexedDB\b|\bfetch\s*\(|\bWebSocket\b/);
   });
 });

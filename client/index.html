@@ -2,11 +2,12 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <meta name="description" content="Découvrez Threnyx : une messagerie PWA sans numéro de téléphone, avec identité locale, partage de contact QR/NFC, messages NIP-17 et ressources techniques publiques." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Threnyx est une messagerie privée PWA sans numéro de téléphone : identité locale, contact par QR ou NFC, messages Nostr NIP-17, snapshots Constellation et limites documentées." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#0a0b0b" />
+    <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="https://mateorey22.github.io/threnyx-landing/" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
@@ -19,15 +20,20 @@
         min-height: 100vh;
         box-sizing: border-box;
         margin: 0;
-        padding: clamp(3rem, 9vw, 9rem) clamp(1.5rem, 7vw, 9rem);
+        padding: clamp(2.5rem, 8vw, 7rem) clamp(1.25rem, 7vw, 8rem);
         color: #f4efe4;
         background: #0a0b0b;
         font-family: "Space Grotesk", Arial, sans-serif;
       }
-      #seo-fallback p { max-width: 46rem; color: #c9c0ae; font-size: 1.125rem; line-height: 1.7; }
-      #seo-fallback a { color: #f28a3d; }
-      #seo-fallback .seo-kicker { color: #f28a3d; font-family: "IBM Plex Mono", monospace; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
-      #seo-fallback h1 { max-width: 56rem; margin: .75rem 0 1.5rem; font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: .98; letter-spacing: -.05em; }
+      #seo-fallback section { max-width: 56rem; margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid rgba(244, 239, 228, .18); }
+      #seo-fallback p, #seo-fallback li { max-width: 48rem; color: #d5cdbc; font-size: 1.05rem; line-height: 1.68; }
+      #seo-fallback ul { padding-left: 1.25rem; }
+      #seo-fallback a { color: #f0a25d; text-underline-offset: 3px; }
+      #seo-fallback a:focus-visible { outline: 2px solid #f0a25d; outline-offset: 3px; }
+      #seo-fallback .seo-kicker { color: #f0a25d; font-family: "IBM Plex Mono", monospace; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+      #seo-fallback h1 { max-width: 56rem; margin: .75rem 0 1.25rem; font-size: clamp(2.4rem, 7vw, 5.2rem); line-height: .98; letter-spacing: -.05em; }
+      #seo-fallback h2 { margin: 0 0 .85rem; font-size: clamp(1.45rem, 3vw, 2.1rem); letter-spacing: -.03em; }
+      #seo-fallback h3 { margin: 1.25rem 0 .4rem; font-size: 1.1rem; color: #f4efe4; }
     </style>
     <link rel="preconnect" href="https://files.manuscdn.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,15 +42,17 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content="Threnyx" />
-    <meta property="og:title" content="Threnyx — Démos d’une messagerie privée, sans numéro" />
-    <meta property="og:description" content="Découvrez les parcours Threnyx : identité locale, contact QR/NFC, snapshot chiffré Constellation et connecteur Hermes séparé." />
+    <meta property="og:title" content="Threnyx — Messagerie privée PWA sans numéro de téléphone" />
+    <meta property="og:description" content="Identité locale sans numéro, contact choisi par QR/NFC, messages Nostr NIP-17, snapshots chiffrés Constellation et limites documentées." />
     <meta property="og:url" content="https://mateorey22.github.io/threnyx-landing/" />
     <meta property="og:image" content="https://files.manuscdn.com/user_upload_by_module/session_file/92875856/mKGaociWMqfNBuFS.jpg" />
+    <meta property="og:image:alt" content="Aperçu de la messagerie privée Threnyx sans numéro de téléphone" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Threnyx — Démos d’une messagerie privée, sans numéro" />
-    <meta name="twitter:description" content="Identité locale, contact QR/NFC, messages NIP-17 et documentation technique publique." />
+    <meta name="twitter:title" content="Threnyx — Messagerie privée PWA sans numéro de téléphone" />
+    <meta name="twitter:description" content="Identité locale sans numéro, contact QR/NFC, messages NIP-17 et documentation technique publique." />
     <meta name="twitter:image" content="https://files.manuscdn.com/user_upload_by_module/session_file/92875856/mKGaociWMqfNBuFS.jpg" />
-    <title>Threnyx — Démos d’une messagerie privée, sans numéro</title>
+    <meta name="twitter:image:alt" content="Aperçu de la messagerie privée Threnyx sans numéro de téléphone" />
+    <title>Threnyx — Messagerie privée PWA sans numéro de téléphone</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -54,7 +62,7 @@
             "@id": "https://mateorey22.github.io/threnyx-landing/#website",
             "url": "https://mateorey22.github.io/threnyx-landing/",
             "name": "Threnyx",
-            "description": "Landing page de Threnyx, messagerie privée sans numéro de téléphone avec démonstrations et ressources techniques publiques.",
+            "description": "Présentation publique de Threnyx, messagerie privée PWA sans numéro de téléphone avec parcours observables, documentation technique et limites explicites.",
             "logo": {
               "@type": "ImageObject",
               "url": "https://mateorey22.github.io/threnyx-landing/icons/icon-512.png",
@@ -71,7 +79,21 @@
             "applicationCategory": "CommunicationApplication",
             "operatingSystem": "Web",
             "browserRequirements": "Navigateur web moderne avec JavaScript activé",
-            "description": "Messagerie privée basée sur une identité locale, les formats Nostr NIP-17, NIP-44 v2 et NIP-59 pour les nouveaux messages persistants, le partage de contact par QR, lien ou NFC, des snapshots chiffrés Constellation et un appairage optionnel vers une identité Nostr de bot Hermes. Un connecteur séparé reste requis.",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            },
+            "featureList": [
+              "Identité cryptographique créée localement sans numéro de téléphone",
+              "Partage de contact choisi par QR, lien direct ou carte NFC NDEF",
+              "Nouveaux messages persistants au format Nostr NIP-17, NIP-44 v2 et NIP-59",
+              "Snapshots chiffrés Constellation publiés manuellement",
+              "Notifications PWA optionnelles sans contenu sensible avec limites iOS/Android documentées",
+              "Appairage optionnel d’un bot Hermes Relay via connecteur séparé"
+            ],
+            "description": "Messagerie privée PWA basée sur une identité locale sans numéro de téléphone, les formats Nostr NIP-17, NIP-44 v2 et NIP-59 pour les nouveaux messages persistants, le partage de contact par QR, lien ou NFC, des snapshots chiffrés Constellation et un appairage optionnel vers une identité Nostr de bot Hermes. Un connecteur séparé reste requis.",
             "inLanguage": "fr-FR",
             "image": "https://files.manuscdn.com/user_upload_by_module/session_file/92875856/mKGaociWMqfNBuFS.jpg",
             "logo": "https://mateorey22.github.io/threnyx-landing/icons/icon-512.png",
@@ -84,17 +106,22 @@
               {
                 "@type": "Question",
                 "name": "Threnyx demande-t-il un numéro de téléphone ?",
-                "acceptedAnswer": {"@type": "Answer", "text": "Non. Threnyx crée une identité locale sur votre appareil. Le point de contact peut être partagé par QR, lien direct ou carte NFC compatible."}
+                "acceptedAnswer": {"@type": "Answer", "text": "Non. L’identité est créée localement sur votre appareil. Vous choisissez ensuite de partager un point de contact par QR, lien direct ou carte NFC compatible."}
               },
               {
                 "@type": "Question",
                 "name": "Puis-je installer Threnyx comme une application ?",
-                "acceptedAnswer": {"@type": "Answer", "text": "Oui. Threnyx est une PWA : Chrome Android peut l’installer et l’ouvrir en mode application. Le navigateur et le système restent responsables des permissions, notifications et comportements en arrière-plan."}
+                "acceptedAnswer": {"@type": "Answer", "text": "Oui. Threnyx est une PWA installable depuis un navigateur compatible (Chrome Android, Safari iOS via « Sur l’écran d’accueil », ou navigateur de bureau). Le navigateur et le système restent toutefois responsables des permissions, du stockage et du comportement en arrière-plan."}
+              },
+              {
+                "@type": "Question",
+                "name": "Comment fonctionnent les notifications quand l’application est fermée ?",
+                "acceptedAnswer": {"@type": "Answer", "text": "Les notifications sont optionnelles et n’affichent aucun contenu sensible (ni nom de contact ni extrait de message) sur l’écran verrouillé. Sans serveur push central obligatoire, la réception en arrière-plan lorsque la PWA est complètement fermée dépend des restrictions du navigateur et du système (notamment sur iOS et Android) et ne peut pas être garantie en continu."}
               },
               {
                 "@type": "Question",
                 "name": "La carte NFC récupère-t-elle mon compte automatiquement ?",
-                "acceptedAnswer": {"@type": "Answer", "text": "Non. Une clé NFC de reprise permet de retrouver un snapshot chiffré puis de créer une nouvelle protection locale. Un document CRDT Yjs peut fusionner localement les contacts, groupes et préférences compatibles ; il ne couvre pas les messages ni les médias. Un tag NDEF classique peut être copié et doit être protégé comme une clé."}
+                "acceptedAnswer": {"@type": "Answer", "text": "Non. Une clé NFC de reprise permet de retrouver un snapshot chiffré puis de créer une nouvelle protection locale. Un document CRDT Yjs peut fusionner localement les contacts, groupes et préférences compatibles ; il ne couvre pas les messages ni les médias. Un tag NDEF classique peut être copié : il doit être protégé comme une clé et non traité comme un facteur anti-clonage."}
               },
               {
                 "@type": "Question",
@@ -103,8 +130,8 @@
               },
               {
                 "@type": "Question",
-                "name": "Puis-je connecter Threnyx à Hermes Agent ?",
-                "acceptedAnswer": {"@type": "Answer", "text": "Vous appairez volontairement une identité Nostr de bot avec un code signé et limité dans le temps. Les commandes et choix sont transmis au connecteur du bot. Les conversations humaines et les appels WebRTC ne sont pas envoyés à Hermes par ce parcours."}
+                "name": "Comment fonctionne Hermes dans Threnyx ?",
+                "acceptedAnswer": {"@type": "Answer", "text": "Vous appairez volontairement une identité Nostr de bot avec un code signé et limité dans le temps. Les commandes et choix sont transmis au connecteur séparé du bot. Les conversations humaines et les appels WebRTC ne sont pas envoyés à Hermes par ce parcours."}
               }
             ]
           }
@@ -115,10 +142,44 @@
   <body>
     <div id="root">
       <main id="seo-fallback">
-        <p class="seo-kicker">Threnyx · messagerie privée</p>
+        <p class="seo-kicker">Threnyx · messagerie privée PWA · Nostr · sans numéro</p>
         <h1>Votre ligne. Vos règles.</h1>
-        <p>Threnyx est une messagerie privée sans numéro de téléphone, construite autour d’une identité locale. Découvrez les parcours de contact QR/NFC, les snapshots Constellation chiffrés et l’appairage volontaire d’un bot Hermes Relay dédié via un connecteur séparé. Les nouveaux messages persistants utilisent NIP-17, NIP-44 v2 et NIP-59. Threnyx ne revendique pas encore de forward secrecy active.</p>
-        <p><a href="https://mateorey22.github.io/threnyx/">Ouvrir l’application Threnyx</a> · <a href="https://github.com/mateorey22/threnyx">Voir le code et la documentation</a></p>
+        <p>Threnyx est une messagerie privée installable sans numéro de téléphone, construite autour d’une identité locale sur votre appareil. Cette page inclut une démonstration interactive en trois étapes sur données fictives en mémoire (sans réseau ni stockage) et donne accès à la PWA pour échanger par QR, lien direct ou carte NFC compatible, publier manuellement des snapshots chiffrés Constellation ou appairer volontairement un bot Hermes Relay dédié via un connecteur séparé.</p>
+        <p><a href="https://mateorey22.github.io/threnyx/">Ouvrir l’application Threnyx</a> · <a href="https://github.com/mateorey22/threnyx">Explorer le code source</a> · <a href="https://github.com/mateorey22/threnyx/blob/main/SECURITY.md">Lire la documentation de sécurité</a></p>
+        <section>
+          <h2>Parcours concrets et limites documentées</h2>
+          <ul>
+            <li><strong>Identité locale sans numéro :</strong> aucune inscription par téléphone ni envoi de carnet d’adresses ; chaque personne confirme l’ajout de l’autre.</li>
+            <li><strong>Messages persistants NIP-17 :</strong> les nouveaux messages utilisent NIP-17, NIP-44 v2 et NIP-59. Threnyx ne revendique pas encore de forward secrecy ni de post-compromise security actives.</li>
+            <li><strong>Notifications optionnelles et discrètes :</strong> aucun nom de contact ni extrait de message sur l’écran verrouillé ; sans serveur push central obligatoire, les notifications PWA fermée sur iOS et Android restent soumises aux limites du système.</li>
+            <li><strong>Reprise Constellation &amp; NFC :</strong> publication manuelle de snapshots chiffrés ; un tag NDEF classique peut être copié et doit être protégé comme une clé.</li>
+            <li><strong>Aucun pistage :</strong> aucun analytics tiers ni script publicitaire sur cette page de présentation.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Ressources techniques publiques</h2>
+          <ul>
+            <li><a href="https://github.com/mateorey22/threnyx/blob/main/docs/crypto-protocol.md">Protocole cryptographique et limites de session</a></li>
+            <li><a href="https://github.com/mateorey22/threnyx/blob/main/docs/security-architecture-map.md">Cartographie des surfaces de sécurité</a></li>
+            <li><a href="https://github.com/mateorey22/threnyx/blob/main/docs/hermes-connector-source.md">Connecteur Hermes séparé et permissions</a></li>
+            <li><a href="https://github.com/mateorey22/threnyx/blob/main/SECURITY.md">Modèle de menace et garanties actuelles (SECURITY.md)</a></li>
+          </ul>
+        </section>
+        <section id="questions">
+          <h2>Questions fréquentes</h2>
+          <h3>Threnyx demande-t-il un numéro de téléphone ?</h3>
+          <p>Non. L’identité est créée localement sur votre appareil. Vous choisissez ensuite de partager un point de contact par QR, lien direct ou carte NFC compatible.</p>
+          <h3>Puis-je installer Threnyx comme une application ?</h3>
+          <p>Oui. Threnyx est une PWA installable depuis un navigateur compatible (Chrome Android, Safari iOS via « Sur l’écran d’accueil », ou navigateur de bureau). Le navigateur et le système restent toutefois responsables des permissions, du stockage et du comportement en arrière-plan.</p>
+          <h3>Comment fonctionnent les notifications quand l’application est fermée ?</h3>
+          <p>Les notifications sont optionnelles et n’affichent aucun contenu sensible (ni nom de contact ni extrait de message) sur l’écran verrouillé. Sans serveur push central obligatoire, la réception en arrière-plan lorsque la PWA est complètement fermée dépend des restrictions du navigateur et du système (notamment sur iOS et Android) et ne peut pas être garantie en continu.</p>
+          <h3>La carte NFC récupère-t-elle mon compte automatiquement ?</h3>
+          <p>Non. Une clé NFC de reprise permet de retrouver un snapshot chiffré puis de créer une nouvelle protection locale. Un document CRDT Yjs peut fusionner localement les contacts, groupes et préférences compatibles ; il ne couvre pas les messages ni les médias. Un tag NDEF classique peut être copié : il doit être protégé comme une clé et non traité comme un facteur anti-clonage.</p>
+          <h3>Que protège exactement le chiffrement actuel ?</h3>
+          <p>Les nouveaux messages persistants utilisent NIP-17, NIP-44 v2 et NIP-59. Threnyx communique sans promesse de forward secrecy ou de post-compromise security : le pilote de session correspondant est distinct et non activé dans les conversations.</p>
+          <h3>Comment fonctionne Hermes dans Threnyx ?</h3>
+          <p>Vous appairez volontairement une identité Nostr de bot avec un code signé et limité dans le temps. Les commandes et choix sont transmis au connecteur séparé du bot. Les conversations humaines et les appels WebRTC ne sont pas envoyés à Hermes par ce parcours.</p>
+        </section>
       </main>
     </div>
     <script type="module" src="/src/main.tsx"></script>
