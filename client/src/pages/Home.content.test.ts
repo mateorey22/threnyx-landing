@@ -49,43 +49,39 @@ describe("contenu public de la migration Nostr", () => {
   });
 });
 
-describe("démo interactive en trois étapes sur la première vue", () => {
-  it("rend la démo fictive accessible et le lien direct vers l’app dès la première vue", () => {
+describe("conversation de démo manipulable sur le premier écran", () => {
+  it("rend une conversation de démo épurée et le lien direct vers l’app dès la première vue", () => {
     const rendered = renderToStaticMarkup(React.createElement(Home));
-    expect(rendered).toContain("DÉMO INTERACTIVE");
-    expect(rendered).toContain("Données fictives en mémoire uniquement");
-    expect(rendered).toContain("Aucun réseau");
-    expect(rendered).toContain("Aucun stockage local");
-    expect(rendered).toContain("Contact fictif");
-    expect(rendered).toContain("Échange simulé");
-    expect(rendered).toContain("Aperçus discrets");
+    expect(rendered).toContain("Démo en mémoire · sans réseau ni stockage");
+    expect(rendered).toContain("Ajouter Maya");
+    expect(rendered).toContain("On se retrouve à 18h ?");
+    expect(rendered).toContain("Masquer les aperçus");
     expect(rendered).toContain("https://mateorey22.github.io/threnyx/");
-    expect(rendered).toContain("Ajouter Maya (fictif)");
+    expect(rendered).not.toContain("THRENYX ///");
+    expect(rendered).not.toContain("threnyx-demo-nfc.png");
+    expect(rendered).not.toContain("<form");
   });
 
   it("enchaîne ajout de contact fictif, échange simulé, masquage des aperçus et réinitialisation en mémoire", () => {
     expect(INITIAL_DEMO_STATE.contact).toBeNull();
-    expect(INITIAL_DEMO_STATE.messages).toHaveLength(0);
+    expect(INITIAL_DEMO_STATE.messages).toHaveLength(1);
     expect(INITIAL_DEMO_STATE.hidePreviews).toBe(false);
 
-    // Étape 1 : sélectionner Sami puis ajouter en mémoire
+    // Sélectionner Sami puis ajouter le contact fictif en mémoire
     let state = demoReducer(INITIAL_DEMO_STATE, { type: "SELECT_PRESET", presetId: FICTIONAL_CONTACTS[1].id });
     state = demoReducer(state, { type: "ADD_CONTACT" });
     expect(state.contact?.name).toBe("Sami");
-    expect(state.step).toBe(2);
     expect(INITIAL_DEMO_STATE.contact).toBeNull();
 
-    // Étape 2 : simuler un échange en mémoire (rejet d’un brouillon vide puis envoi réel)
-    const emptyAttempt = demoReducer({ ...state, draft: "   " }, { type: "SIMULATE_EXCHANGE" });
-    expect(emptyAttempt.messages).toHaveLength(0);
+    // Simuler un échange en mémoire (rejet d’un message vide puis envoi réel)
+    const emptyAttempt = demoReducer(state, { type: "SIMULATE_EXCHANGE", text: "   " });
+    expect(emptyAttempt.messages).toHaveLength(1);
 
     const secretText = "Rendez-vous 18h code 9421";
     state = demoReducer(state, { type: "SIMULATE_EXCHANGE", text: secretText });
-    expect(state.messages).toHaveLength(2);
-    expect(state.messages[0].from).toBe("me");
-    expect(state.messages[0].text).toBe(secretText);
-    expect(state.messages[1].from).toBe("peer");
-    expect(state.messages[1].text).toBe(FICTIONAL_CONTACTS[1].reply);
+    expect(state.messages.some(m => m.from === "me" && m.text === secretText)).toBe(true);
+    expect(state.messages[state.messages.length - 1].from).toBe("peer");
+    expect(state.messages[state.messages.length - 1].text).toBe(FICTIONAL_CONTACTS[1].reply);
 
     // Avant masquage, l’aperçu de comparaison montre les données fictives
     const exposed = getDemoNotificationPreview(state);
@@ -93,9 +89,8 @@ describe("démo interactive en trois étapes sur la première vue", () => {
     expect(exposed.title).toContain("Sami");
     expect(getDemoListExcerpt(state)).toBe(FICTIONAL_CONTACTS[1].reply);
 
-    // Étape 3 : masquer les aperçus -> zéro fuite du nom fictif ni du message
+    // Masquer les aperçus -> zéro fuite du nom fictif ni du message
     state = demoReducer(state, { type: "TOGGLE_HIDE_PREVIEWS", value: true });
-    expect(state.step).toBe(3);
     expect(state.hidePreviews).toBe(true);
     const masked = getDemoNotificationPreview(state);
     expect(masked.masked).toBe(true);
@@ -111,9 +106,8 @@ describe("démo interactive en trois étapes sur la première vue", () => {
     // Réinitialisation complète en mémoire
     const reset = demoReducer(state, { type: "RESET" });
     expect(reset.contact).toBeNull();
-    expect(reset.messages).toHaveLength(0);
+    expect(reset.messages).toHaveLength(1);
     expect(reset.hidePreviews).toBe(false);
-    expect(reset.step).toBe(1);
     expect(DEMO_PRESET_MESSAGES.length).toBeGreaterThanOrEqual(2);
   });
 

@@ -1,5 +1,4 @@
-import { cn } from "@/lib/utils";
-import { AlertTriangle, RotateCcw } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, RotateCcw } from "lucide-react";
 import { Component, ReactNode } from "react";
 
 interface Props {
@@ -27,28 +26,28 @@ class ErrorBoundary extends Component<Props, State> {
       return (
         <div
           role="alert"
-          className="flex items-center justify-center min-h-screen p-8 bg-background text-foreground"
+          className="flex items-center justify-center min-h-screen p-6 bg-[#f6f9fc] text-[#0e1a2b]"
         >
-          <div className="flex flex-col items-center w-full max-w-2xl p-8 text-center">
+          <div className="flex flex-col items-center w-full max-w-xl p-8 rounded-2xl border border-[#dce4ef] bg-white text-center shadow-sm">
             <AlertTriangle
-              size={48}
+              size={40}
               aria-hidden="true"
-              className="text-destructive mb-6 flex-shrink-0"
+              className="text-[#1e54e6] mb-5 flex-shrink-0"
             />
 
-            <h1 className="text-2xl font-semibold mb-3">
+            <h1 className="text-2xl font-semibold mb-2">
               Une erreur inattendue est survenue.
             </h1>
 
-            <p className="text-sm opacity-80 mb-6 max-w-md">
+            <p className="text-sm text-[#465870] mb-6 max-w-md leading-relaxed">
               La page de présentation n’a pas pu s’afficher correctement. Vous
               pouvez recharger la page ou ouvrir directement l’application
               Threnyx.
             </p>
 
             {showStack && (
-              <div className="p-4 w-full rounded bg-muted overflow-auto mb-6 text-left">
-                <pre className="text-sm text-muted-foreground whitespace-break-spaces">
+              <div className="p-4 w-full rounded-xl bg-[#edf2f8] overflow-auto mb-6 text-left">
+                <pre className="text-xs text-[#465870] whitespace-break-spaces">
                   {this.state.error?.stack}
                 </pre>
               </div>
@@ -58,22 +57,19 @@ class ErrorBoundary extends Component<Props, State> {
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className={cn(
-                  "flex items-center gap-2 px-4 py-2.5 rounded-lg",
-                  "bg-primary text-primary-foreground",
-                  "hover:opacity-90 cursor-pointer"
-                )}
+                className="btn-cobalt"
               >
-                <RotateCcw size={16} aria-hidden="true" />
+                <RotateCcw size={15} aria-hidden="true" />
                 Recharger la page
               </button>
               <a
                 href="https://mateorey22.github.io/threnyx/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-lg border border-current/25 hover:opacity-90"
+                className="btn-ghost"
               >
                 Ouvrir Threnyx
+                <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </div>
           </div>
