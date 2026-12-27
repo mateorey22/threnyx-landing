@@ -14,7 +14,8 @@ import { useReducer } from "react";
 
 const APP_URL = "https://mateorey22.github.io/threnyx/";
 const REPO_URL = "https://github.com/mateorey22/threnyx";
-const markUrl = "https://files.manuscdn.com/user_upload_by_module/session_file/92875856/eIpWjvCzmTfyQygq.png";
+const BASE_URL = typeof import.meta !== "undefined" && import.meta.env?.BASE_URL ? import.meta.env.BASE_URL : "/";
+const markUrl = `${BASE_URL}icons/icon-192.png`;
 
 export interface FictionalContact {
   id: string;
@@ -111,7 +112,7 @@ export function demoReducer(state: DemoState, action: DemoAction): DemoState {
       return {
         ...state,
         contact: preset,
-        announcement: `${preset.name} ajoutée en mémoire (données fictives, sans réseau ni stockage).`,
+        announcement: `Contact fictif ${preset.name} ajouté en mémoire (sans réseau ni stockage).`,
       };
     }
     case "SIMULATE_EXCHANGE": {
@@ -237,7 +238,10 @@ function InteractiveConversationDemo() {
         <div className="conv-peer">
           <span className="conv-avatar" aria-hidden="true">{preset.initial}</span>
           <div>
-            <h2 id="demo-title">{preset.name}</h2>
+            <h2 id="demo-title">
+              <span className="sr-only">Conversation de démonstration avec </span>
+              {preset.name}
+            </h2>
             <p className="conv-sub">
               {state.contact ? "Contact fictif ajouté en mémoire" : "Démo en mémoire · sans réseau ni stockage"}
             </p>
@@ -368,7 +372,7 @@ export default function Home() {
         <header className="site-header">
           <div className="swiss-container header-inner">
             <a href="#top" className="brand" aria-label="Accueil Threnyx">
-              <img src={markUrl} alt="" width={24} height={24} decoding="async" />
+              <img src={markUrl} alt="" width={24} height={24} loading="eager" decoding="async" />
               <span>Threnyx</span>
             </a>
             <div className="header-actions">
@@ -533,11 +537,11 @@ export default function Home() {
           </section>
         </main>
 
-        <footer className="site-footer">
+        <footer className="site-footer" aria-label="Pied de page et liens techniques">
           <div className="swiss-container footer-inner">
             <div className="footer-brand">
               <a href="#top" className="brand" aria-label="Retour en haut — Threnyx">
-                <img src={markUrl} alt="" width={20} height={20} decoding="async" />
+                <img src={markUrl} alt="" width={20} height={20} loading="lazy" decoding="async" />
                 <span>Threnyx</span>
               </a>
               <p>Messagerie privée installable · Nostr · sans suivi tiers</p>

@@ -66,6 +66,18 @@ summary:focus-visible {
   outline-offset: 3px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .skip-link {
   position: fixed;
   top: 12px;
@@ -181,8 +193,8 @@ summary:focus-visible {
 }
 
 .btn-sm {
-  min-height: 38px;
-  padding: 0 14px;
+  min-height: 44px;
+  padding: 0 15px;
   font-size: 0.85rem;
 }
 
@@ -344,13 +356,13 @@ summary:focus-visible {
 }
 
 .conv-pill-btn {
-  min-height: 32px;
-  padding: 0 10px;
+  min-height: 40px;
+  padding: 0 12px;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: var(--ink-muted);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
   transition: background 0.15s var(--ease), color 0.15s var(--ease);
 }
@@ -362,8 +374,8 @@ summary:focus-visible {
 }
 
 .conv-icon-btn {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -414,13 +426,13 @@ summary:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 34px;
-  padding: 0 12px;
+  min-height: 44px;
+  padding: 0 14px;
   border-radius: 999px;
   border: 1px solid var(--cobalt);
   background: var(--cobalt);
   color: #ffffff;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
 }
 
@@ -483,13 +495,13 @@ summary:focus-visible {
 }
 
 .conv-reply-chip {
-  min-height: 38px;
-  padding: 6px 13px;
+  min-height: 44px;
+  padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid var(--cobalt-line);
   background: var(--cobalt-soft);
   color: var(--cobalt);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 600;
   transition: background 0.15s var(--ease), color 0.15s var(--ease);
 }
@@ -535,13 +547,13 @@ summary:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
-  padding: 0 12px;
+  min-height: 44px;
+  padding: 0 14px;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--ink);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
 }
 
@@ -794,7 +806,8 @@ summary:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 36px;
+  min-height: 44px;
+  padding: 0 2px;
   color: var(--ink-muted);
   font-size: 0.84rem;
   font-weight: 500;
@@ -838,6 +851,9 @@ summary:focus-visible {
     padding-top: 12px;
     gap: 8px 14px;
     font-size: 0.8rem;
+  }
+  .conv-pill-btn {
+    min-height: 44px;
   }
   .conv-head {
     flex-wrap: wrap;

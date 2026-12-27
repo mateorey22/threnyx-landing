@@ -53,10 +53,13 @@ describe("conversation de démo manipulable sur le premier écran", () => {
   it("rend une conversation de démo épurée et le lien direct vers l’app dès la première vue", () => {
     const rendered = renderToStaticMarkup(React.createElement(Home));
     expect(rendered).toContain("Démo en mémoire · sans réseau ni stockage");
+    expect(rendered).toContain("Conversation de démonstration avec ");
     expect(rendered).toContain("Ajouter Maya");
     expect(rendered).toContain("On se retrouve à 18h ?");
     expect(rendered).toContain("Masquer les aperçus");
     expect(rendered).toContain("https://mateorey22.github.io/threnyx/");
+    expect(rendered).toContain("icons/icon-192.png");
+    expect(rendered).not.toContain("files.manuscdn.com");
     expect(rendered).not.toContain("THRENYX ///");
     expect(rendered).not.toContain("threnyx-demo-nfc.png");
     expect(rendered).not.toContain("<form");
@@ -71,6 +74,7 @@ describe("conversation de démo manipulable sur le premier écran", () => {
     let state = demoReducer(INITIAL_DEMO_STATE, { type: "SELECT_PRESET", presetId: FICTIONAL_CONTACTS[1].id });
     state = demoReducer(state, { type: "ADD_CONTACT" });
     expect(state.contact?.name).toBe("Sami");
+    expect(state.announcement).toContain("Contact fictif Sami ajouté en mémoire");
     expect(INITIAL_DEMO_STATE.contact).toBeNull();
 
     // Simuler un échange en mémoire (rejet d’un message vide puis envoi réel)

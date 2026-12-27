@@ -25,12 +25,13 @@ describe("indexabilité de la landing", () => {
     expect(html).not.toContain("maximum-scale=1");
     expect(html).not.toContain("umami");
     expect(html).not.toContain("%VITE_ANALYTICS_");
+    expect(html).not.toContain('rel="preconnect" href="https://files.manuscdn.com"');
     expect(html).toContain('property="og:image:alt"');
     expect(html).toContain("notifications quand l’application est fermée");
     expect(robots).toContain("User-agent: Googlebot\nAllow: /");
     expect(robots).toContain(`Sitemap: ${canonical}sitemap.xml`);
     expect(sitemap).toContain(`<loc>${canonical}</loc>`);
-    expect(sitemap).toContain("<lastmod>2026-12-25</lastmod>");
+    expect(sitemap).toContain("<lastmod>2026-12-27</lastmod>");
   });
 
   it("publie un JSON-LD valide et strictement aligné avec le contenu visible", () => {
