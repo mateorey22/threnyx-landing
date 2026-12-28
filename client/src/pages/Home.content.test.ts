@@ -54,6 +54,7 @@ describe("conversation de démo manipulable sur le premier écran", () => {
     const rendered = renderToStaticMarkup(React.createElement(Home));
     expect(rendered).toContain("Démo en mémoire · sans réseau ni stockage");
     expect(rendered).toContain("Conversation de démonstration avec ");
+    expect(rendered).toContain('class="conv-thread" role="log" aria-live="off" tabindex="0"');
     expect(rendered).toContain("Ajouter Maya");
     expect(rendered).toContain("On se retrouve à 18h ?");
     expect(rendered).toContain("Masquer les aperçus");

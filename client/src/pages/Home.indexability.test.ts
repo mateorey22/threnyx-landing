@@ -31,7 +31,7 @@ describe("indexabilité de la landing", () => {
     expect(robots).toContain("User-agent: Googlebot\nAllow: /");
     expect(robots).toContain(`Sitemap: ${canonical}sitemap.xml`);
     expect(sitemap).toContain(`<loc>${canonical}</loc>`);
-    expect(sitemap).toContain("<lastmod>2026-12-27</lastmod>");
+    expect(sitemap).toContain("<lastmod>2026-12-28</lastmod>");
   });
 
   it("publie un JSON-LD valide et strictement aligné avec le contenu visible", () => {

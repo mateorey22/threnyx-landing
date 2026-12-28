@@ -303,7 +303,13 @@ function InteractiveConversationDemo() {
         )}
       </div>
 
-      <div className="conv-thread" role="log" aria-label="Conversation fictive manipulable en mémoire">
+      <div
+        className="conv-thread"
+        role="log"
+        aria-live="off"
+        tabIndex={0}
+        aria-label="Conversation fictive manipulable en mémoire"
+      >
         {state.messages.map(msg => (
           <div
             key={msg.id}
